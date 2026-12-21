@@ -3,260 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saraswathy Taxedge Advisory LLP: Ganakah and everyday tools for India</title>
-<meta name="description" content="Saraswathy Taxedge Advisory LLP makes Ganakah, a calculator and daily-tools app for India, and gives income tax and GST advice.">
+<title>Saraswathy Taxedge Advisory LLP: tax and legal services, and software</title>
+<meta name="description" content="Saraswathy Taxedge Advisory LLP gives income tax, GST, accounts and legal compliance services, and builds apps such as Ganakah and MitrasyaBhasha.">
 <link rel="canonical" href="https://saraswathytaxedge.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,500..800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #15264F;
-    --paper: #F3F5F9;
-    --card: #FFFFFF;
-    --red: #C62A2F;
-    --green: #1F7A4B;
-    --slate: #59627A;
-    --rule: #D6DCE7;
-    --display: "Anek Latin", "Hind", system-ui, sans-serif;
-    --body: "Hind", system-ui, sans-serif;
+  :root { --navy:#15264F; --paper:#F3F5F9; --card:#FFFFFF; --red:#C62A2F; --green:#1F7A4B; --amber:#9A6200; --slate:#59627A; --rule:#D6DCE7;
+    --display:"Anek Latin","Hind",system-ui,sans-serif; --body:"Hind",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--navy); font:400 1.0625rem/1.6 var(--body); }
+  a { color:var(--navy); text-underline-offset:3px; }
+  a:hover { color:var(--red); }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  header.top { padding:20px 0; }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .mark { width:40px; height:40px; border-radius:10px; background:var(--navy); position:relative; overflow:hidden; display:grid; place-items:center; }
+  .mark::before { content:""; position:absolute; left:6px; top:0; bottom:0; width:3px; background:var(--red); }
+  .mark span { color:#fff; font:700 1.05rem/1 var(--display); margin-left:4px; letter-spacing:.02em; }
+  .bname { font:700 1.2rem/1.1 var(--display); font-stretch:85%; }
+  .bname small { display:block; font:500 .8rem/1.3 var(--body); color:var(--slate); }
+  nav.links { display:flex; gap:22px; font-weight:500; }
+  nav.links a { text-decoration:none; }
+
+  .hero { padding:40px 0 72px; }
+  .hero .wrap { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:56px; align-items:center; }
+  .hero .wrap > * { min-width:0; }
+  h1 { font:700 clamp(2.3rem,5.2vw,3.8rem)/1.03 var(--display); font-stretch:80%; margin:0 0 22px; }
+  .lede { font-size:1.18rem; color:#2E3A5C; margin:0 0 28px; max-width:34em; }
+  .cta { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; border:2px solid var(--navy); }
+  .btn.solid { background:var(--navy); color:#fff; }
+  .btn.solid:hover { background:var(--red); border-color:var(--red); color:#fff; }
+
+  /* The one bold element: a board of our apps and where they stand */
+  .board { background:var(--navy); color:#fff; border-radius:18px; padding:26px 26px 10px; position:relative; overflow:hidden; }
+  .board::before { content:""; position:absolute; left:18px; top:0; bottom:0; width:4px; background:var(--red); }
+  .board h2 { font:700 1.3rem/1.2 var(--display); font-stretch:85%; margin:0 0 14px 14px; }
+  .board ul { list-style:none; margin:0 0 0 14px; padding:0; }
+  .board li { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:13px 0; border-top:1px solid rgba(255,255,255,.16); }
+  .board a, .board .nm { color:#fff; font-weight:600; font-size:1.08rem; }
+  .board a:hover { color:#FFD5D6; }
+  .board .st { font-size:.9rem; white-space:nowrap; display:flex; align-items:center; gap:7px; color:#D6DCEB; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .dot.live { background:#3DD68C; } .dot.test { background:#F5C04A; } .dot.soon { background:#9AA6C4; }
+
+  section { padding:70px 0; }
+  section.alt { background:var(--card); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+  h2.sec { font:700 clamp(1.8rem,3.4vw,2.5rem)/1.1 var(--display); font-stretch:82%; margin:0 0 10px; }
+  p.intro { color:var(--slate); max-width:42em; margin:0 0 34px; }
+
+  .services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+  .svc { border:1px solid var(--rule); border-radius:16px; padding:22px 24px; background:var(--card); }
+  .svc h3 { font:700 1.35rem/1.15 var(--display); font-stretch:85%; margin:0 0 10px; }
+  .svc ul { margin:0; padding:0; list-style:none; }
+  .svc li { padding:8px 0 8px 18px; border-top:1px solid var(--rule); position:relative; }
+  .svc li::before { content:""; position:absolute; left:0; top:1.05em; width:7px; height:7px; border-radius:2px; background:var(--red); }
+
+  .apps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+  .app { border:1px solid var(--rule); border-radius:16px; padding:22px 24px; background:var(--card); display:flex; flex-direction:column; }
+  .app h3 { font:700 1.4rem/1.15 var(--display); font-stretch:85%; margin:0 0 4px; }
+  .state { font-weight:600; font-size:.93rem; margin-bottom:8px; display:flex; align-items:center; gap:7px; }
+  .state.live { color:var(--green); } .state.test { color:var(--amber); } .state.soon { color:var(--slate); }
+  .app p { margin:0 0 14px; color:#2E3A5C; }
+  .app a.go { margin-top:auto; font-weight:600; }
+  .dev { margin-top:26px; border:1px solid var(--rule); border-radius:16px; padding:22px 24px; background:var(--card); }
+  .dev h3 { font:700 1.35rem/1.15 var(--display); font-stretch:85%; margin:0 0 6px; }
+  .dev ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; }
+  .dev li { padding:10px 0; border-top:1px solid var(--rule); }
+  .dev b { font-weight:600; } .dev span { display:block; color:var(--slate); font-size:.95rem; }
+
+  .contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  .contact div { border-left:4px solid var(--navy); padding-left:18px; }
+  .contact div:first-child { border-color:var(--red); }
+  .contact h3 { font:700 1.2rem/1.2 var(--display); margin:0 0 4px; }
+  .contact p { margin:0; color:var(--slate); }
+  .contact a { font-weight:600; word-break:break-word; }
+
+  footer { padding:34px 0 46px; color:var(--slate); font-size:.95rem; }
+  footer .wrap { display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; }
+
+  @media (max-width:860px) {
+    .hero .wrap, .services, .apps, .dev ul, .contact { grid-template-columns:minmax(0,1fr); }
+    .hero .wrap { gap:40px; } section { padding:54px 0; } nav.links { gap:16px; }
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--navy); font: 400 1.0625rem/1.6 var(--body); }
-  a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--red); }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-  header.top { padding: 22px 0; }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .brand-mark { width: 38px; height: 38px; border-radius: 9px; background: var(--navy); display: grid; place-items: center; position: relative; overflow: hidden; }
-  .brand-mark::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 3px; background: var(--red); }
-  .brand-mark span { color: #fff; font: 700 1.35rem/1 var(--display); margin-left: 4px; }
-  .brand-name { font: 700 1.2rem/1.1 var(--display); font-stretch: 85%; letter-spacing: .01em; }
-  .brand-name small { display: block; font: 500 .8rem/1.3 var(--body); color: var(--slate); letter-spacing: 0; }
-  nav.links { display: flex; gap: 22px; font-weight: 500; }
-  nav.links a { text-decoration: none; }
-
-  .hero { padding: 40px 0 72px; }
-  .hero .wrap > * { min-width: 0; }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-  h1 { font: 700 clamp(2.4rem, 5.4vw, 4rem)/1.02 var(--display); font-stretch: 80%; margin: 0 0 22px; letter-spacing: -.01em; }
-  .lede { font-size: 1.2rem; color: #2E3A5C; max-width: 34em; margin: 0 0 28px; }
-  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 2px solid var(--navy); }
-  .btn.solid { background: var(--navy); color: #fff; }
-  .btn.solid:hover { background: var(--red); border-color: var(--red); color: #fff; }
-  .btn.line:hover { border-color: var(--red); }
-
-  /* The one bold element: a GST bill slip you can use */
-  .slip { background: var(--card); border-radius: 4px 4px 14px 14px; box-shadow: 0 18px 40px -22px rgba(21,38,79,.45); position: relative; padding: 34px 28px 26px; }
-  .slip::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 12px;
-    background: radial-gradient(circle at 10px 0, transparent 8px, var(--card) 8.5px) 0 0 / 20px 12px repeat-x; }
-  .slip h2 { font: 700 1.35rem/1.2 var(--display); font-stretch: 85%; margin: 0 0 4px; }
-  .slip p.note { margin: 0 0 20px; color: var(--slate); font-size: .95rem; }
-  .field { margin-bottom: 16px; }
-  .field label, .field .lab { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
-  .amount { display: flex; align-items: center; border: 2px solid var(--rule); border-radius: 10px; background: var(--paper); }
-  .amount span { padding: 0 4px 0 14px; font-weight: 600; color: var(--slate); }
-  .amount input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; font: 600 1.35rem/1 var(--body); color: var(--navy); padding: 12px 12px 10px 4px; font-variant-numeric: tabular-nums; }
-  .amount input:focus { outline: none; }
-  .amount:focus-within { border-color: var(--navy); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chips button { font: 600 1rem/1 var(--body); padding: 10px 16px; border-radius: 999px; border: 2px solid var(--rule); background: var(--card); color: var(--navy); cursor: pointer; }
-  .chips button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .lines { margin: 22px 0 0; border-top: 2px dashed var(--rule); padding-top: 14px; font-variant-numeric: tabular-nums; }
-  .lines div { display: flex; justify-content: space-between; padding: 5px 0; }
-  .lines div.total { border-top: 2px solid var(--navy); margin-top: 8px; padding-top: 10px; font: 700 1.3rem/1.2 var(--display); }
-  .lines dt { color: var(--slate); }
-  .lines dd { margin: 0; font-weight: 600; }
-  .slip small { display: block; margin-top: 14px; color: var(--slate); font-size: .85rem; line-height: 1.45; }
-
-  section { padding: 72px 0; }
-  section.alt { background: var(--card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  h2.sec { font: 700 clamp(1.8rem, 3.4vw, 2.5rem)/1.1 var(--display); font-stretch: 82%; margin: 0 0 12px; }
-  p.sec-intro { color: var(--slate); max-width: 40em; margin: 0 0 36px; }
-
-  .ganakah { display: grid; grid-template-columns: auto 1fr; gap: 28px; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 32px; }
-  .app-icon { width: 88px; height: 88px; border-radius: 20px; background: var(--navy); position: relative; overflow: hidden; display: grid; place-items: center; }
-  .app-icon::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 5px; background: var(--red); }
-  .app-icon span { color: #fff; font: 700 3rem/1 var(--display); margin-left: 8px; }
-  .app-icon i { position: absolute; right: 12px; bottom: 12px; width: 9px; height: 9px; background: var(--green); box-shadow: -12px 0 0 #fff, 0 -12px 0 var(--red); }
-  .ganakah h3 { font: 700 1.9rem/1.1 var(--display); font-stretch: 85%; margin: 0 0 6px; }
-  .status { display: inline-block; font-weight: 600; color: var(--green); margin-bottom: 14px; }
-  .ganakah ul.feat { margin: 16px 0 20px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
-  .ganakah ul.feat li { padding-left: 18px; position: relative; }
-  .ganakah ul.feat li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--red); border-radius: 2px; }
-  .legal { display: flex; flex-wrap: wrap; gap: 10px 22px; border-top: 1px solid var(--rule); padding-top: 16px; font-weight: 500; }
-
-  .others { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
-  .other { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 28px; }
-  .other h3 { font: 700 1.4rem/1.15 var(--display); font-stretch: 85%; margin: 0 0 6px; }
-  .other p { margin: 0 0 12px; color: #2E3A5C; }
-  .soon { list-style: none; margin: 0; padding: 0; }
-  .soon li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
-  .soon li:last-child { border-bottom: 0; }
-  .soon b { font-weight: 600; }
-  .soon span { display: block; color: var(--slate); font-size: .95rem; }
-
-  .advisory { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .advisory ul { margin: 0; padding: 0; list-style: none; }
-  .advisory li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
-  .advisory li:first-child { border-top: 1px solid var(--rule); }
-
-  .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .contact div { border-left: 4px solid var(--navy); padding-left: 18px; }
-  .contact div:first-child { border-color: var(--red); }
-  .contact h3 { font: 700 1.2rem/1.2 var(--display); margin: 0 0 4px; }
-  .contact p { margin: 0; color: var(--slate); }
-  .contact a { font-weight: 600; word-break: break-word; }
-
-  footer { padding: 36px 0 48px; color: var(--slate); font-size: .95rem; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  @media (max-width: 860px) {
-    .hero .wrap, .advisory, .others, .contact { grid-template-columns: minmax(0, 1fr); }
-    .hero .wrap { gap: 44px; }
-    .ganakah { grid-template-columns: 1fr; padding: 26px; }
-    .ganakah ul.feat { grid-template-columns: 1fr; }
-    nav.links { gap: 16px; }
-    section { padding: 56px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Saraswathy Taxedge Advisory LLP, home">
-      <span class="brand-mark" aria-hidden="true"><span>₹</span></span>
-      <span class="brand-name">Saraswathy Taxedge<small>Advisory LLP</small></span>
+      <span class="mark" aria-hidden="true"><span>ST</span></span>
+      <span class="bname">Saraswathy Taxedge<small>Advisory LLP</small></span>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#apps">Apps</a>
-      <a href="#advisory">Tax advisory</a>
+      <a href="#services">Tax and legal</a>
+      <a href="#software">Software</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="t">
     <div class="wrap">
       <div>
-        <h1 id="hero-title">Tools for the numbers in everyday Indian life.</h1>
-        <p class="lede">We make Ganakah, one app for GST, income tax, loans, investments, the Tamil calendar and daily records, and we advise on income tax and GST from Tamil Nadu.</p>
+        <h1 id="t">Tax and legal work for our clients. Software for everyday India.</h1>
+        <p class="lede">From Tamil Nadu, we handle income tax, GST, accounts and legal compliance for individuals, businesses and co-operative societies, and we build apps that make the same work easier for everyone.</p>
         <div class="cta">
-          <a class="btn solid" href="#ganakah">See Ganakah</a>
-          <a class="btn line" href="#advisory">Our tax work</a>
+          <a class="btn solid" href="#services">Our services</a>
+          <a class="btn" href="#software">Our apps</a>
         </div>
       </div>
-
-      <form class="slip" aria-labelledby="slip-title" onsubmit="return false">
-        <h2 id="slip-title">Quick GST bill</h2>
-        <p class="note">Type an amount before GST. The same tool is in Ganakah.</p>
-        <div class="field">
-          <label for="amt">Amount</label>
-          <div class="amount"><span aria-hidden="true">₹</span><input id="amt" inputmode="decimal" autocomplete="off" value="1000"></div>
-        </div>
-        <div class="field">
-          <span class="lab" id="rate-lab">GST rate</span>
-          <div class="chips" role="group" aria-labelledby="rate-lab" id="rates">
-            <button type="button" data-rate="5" aria-pressed="false">5%</button>
-            <button type="button" data-rate="18" aria-pressed="true">18%</button>
-            <button type="button" data-rate="40" aria-pressed="false">40%</button>
-          </div>
-        </div>
-        <div class="field">
-          <span class="lab" id="place-lab">Supply</span>
-          <div class="chips" role="group" aria-labelledby="place-lab" id="place">
-            <button type="button" data-place="intra" aria-pressed="true">Within the State</button>
-            <button type="button" data-place="inter" aria-pressed="false">To another State</button>
-          </div>
-        </div>
-        <dl class="lines" aria-live="polite" id="lines"></dl>
-        <small>Rates 5%, 18% and the special 40% follow the 56th GST Council's two-rate structure. Check the rate for your own item or service.</small>
-      </form>
+      <div class="board" aria-labelledby="board-t">
+        <h2 id="board-t">Our apps today</h2>
+        <ul>
+          <li><a href="https://ganakah.saraswathytaxedge.com">Ganakah</a><span class="st"><i class="dot test"></i>Testing on Google Play</span></li>
+          <li><a href="https://mitrasyabhasha.in">MitrasyaBhasha</a><span class="st"><i class="dot live"></i>Live on the web</span></li>
+          <li><a href="https://taxedgeadvisory.in">Taxedge Advisory AI</a><span class="st"><i class="dot soon"></i>Coming soon</span></li>
+          <li><span class="nm">Political Assist AI</span><span class="st"><i class="dot soon"></i>Coming soon</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="alt" id="apps" aria-labelledby="apps-title">
+  <section class="alt" id="services" aria-labelledby="s-t">
     <div class="wrap">
-      <h2 class="sec" id="apps-title">Our apps</h2>
-      <p class="sec-intro">Made for users in India. Your records stay on your own phone, and backups go only to your own Google Drive or a file you keep.</p>
-
-      <article class="ganakah" id="ganakah" aria-labelledby="ganakah-title">
-        <div class="app-icon" aria-hidden="true"><span>₹</span><i></i></div>
-        <div>
-          <h3 id="ganakah-title">Ganakah</h3>
-          <span class="status">In closed testing on Google Play. Public release soon.</span>
-          <p>A calculator and daily assistant for Android, in 10 Indian languages. Every tool works without signing in.</p>
-          <ul class="feat">
-            <li>GST calculator and HSN/SAC rate finder</li>
-            <li>Income tax, new and old regime</li>
-            <li>Loan EMI, SIP, FD, PPF, NPS and more</li>
-            <li>Tax due dates and official sources</li>
-            <li>Tamil calendar, panchangam and Thirukkural</li>
-            <li>Notes, bills, budget and delivery card</li>
-          </ul>
-          <div class="legal">
-            <a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/privacy.html">Privacy policy</a>
-            <a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/terms.html">Terms of use</a>
-            <a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/sources.html">Official sources</a>
-            <a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/delete-account.html">Delete your account</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="others">
-        <article class="other" aria-labelledby="mb-title">
-          <h3 id="mb-title">MitrasyaBhasha</h3>
-          <p>Learn Indian and world languages through your mother tongue, on the web and soon on Android.</p>
-          <a href="https://mitrasyabhasha.in">Open mitrasyabhasha.in</a>
-        </article>
-        <article class="other" aria-labelledby="soon-title">
-          <h3 id="soon-title">In development</h3>
-          <ul class="soon">
-            <li><b>Vilayattu</b><span>Live scoring for cricket and other sports, with player cards and tournaments.</span></li>
-            <li><b>RTI Kendra</b><span>File RTI applications and follow up appeals on time.</span></li>
-            <li><b>NoticeWatch</b><span>Daily reminders for income tax and GST notices, for tax professionals.</span></li>
-          </ul>
-        </article>
+      <h2 class="sec" id="s-t">Tax and legal services</h2>
+      <p class="intro">Work we do for our clients. Write to us with your notice, return or question and we will tell you what is needed.</p>
+      <div class="services">
+        <div class="svc"><h3>Income tax</h3><ul>
+          <li>Income tax returns for individuals, firms and companies</li>
+          <li>Replies to income tax notices, scrutiny and reassessment</li>
+          <li>Appeals before the CIT(A)</li>
+          <li>Appeals before the Income Tax Appellate Tribunal</li></ul></div>
+        <div class="svc"><h3>GST</h3><ul>
+          <li>GST registration and amendments</li>
+          <li>Monthly, quarterly and annual returns</li>
+          <li>Replies to GST notices</li>
+          <li>HSN and rate questions</li></ul></div>
+        <div class="svc"><h3>Accounts and audit</h3><ul>
+          <li>Bookkeeping and accounts</li>
+          <li>Tax audit and Form 3CD</li>
+          <li>Income tax compliance for co-operative societies</li></ul></div>
+        <div class="svc"><h3>Legal and compliance</h3><ul>
+          <li>RTI applications, first and second appeals</li>
+          <li>LLP and company filings, registration and closure</li>
+          <li>Drafting petitions and representations to authorities</li></ul></div>
       </div>
     </div>
   </section>
 
-  <section id="advisory" aria-labelledby="adv-title">
-    <div class="wrap advisory">
-      <div>
-        <h2 class="sec" id="adv-title">Tax advisory</h2>
-        <p class="sec-intro">Saraswathy Taxedge Advisory LLP works on income tax and GST matters for individuals, businesses and co-operative societies.</p>
-      </div>
-      <ul>
-        <li>Replies to income tax notices</li>
-        <li>Appeals before the CIT(A) and the Income Tax Appellate Tribunal</li>
-        <li>GST registration, returns and notices</li>
-        <li>Bookkeeping and tax audit</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="alt" id="contact" aria-labelledby="contact-title">
+  <section id="software" aria-labelledby="w-t">
     <div class="wrap">
-      <h2 class="sec" id="contact-title">Contact</h2>
-      <p class="sec-intro">Write to us by email. We reply on working days.</p>
+      <h2 class="sec" id="w-t">Software development</h2>
+      <p class="intro">We build apps for tax, learning and daily use in India. Each app has its own website.</p>
+      <div class="apps">
+        <article class="app" aria-labelledby="a1"><h3 id="a1">Ganakah</h3>
+          <span class="state test"><i class="dot test"></i>In closed testing on Google Play</span>
+          <p>Calculators and daily tools: GST, income tax, loans, investments, unit converter, Tamil calendar, Thirukkural and daily records, in 10 Indian languages.</p>
+          <a class="go" href="https://ganakah.saraswathytaxedge.com">Open ganakah.saraswathytaxedge.com</a></article>
+        <article class="app" aria-labelledby="a2"><h3 id="a2">MitrasyaBhasha</h3>
+          <span class="state live"><i class="dot live"></i>Live on the web; Android in testing</span>
+          <p>Learn Indian and world languages through your mother tongue, with tutors, letters and speaking practice.</p>
+          <a class="go" href="https://mitrasyabhasha.in">Open mitrasyabhasha.in</a></article>
+        <article class="app" aria-labelledby="a3"><h3 id="a3">Taxedge Advisory AI</h3>
+          <span class="state soon"><i class="dot soon"></i>Coming soon</span>
+          <p>An AI assistant for income tax and GST questions, from the Saraswathy Taxedge team.</p>
+          <a class="go" href="https://taxedgeadvisory.in">Open taxedgeadvisory.in</a></article>
+        <article class="app" aria-labelledby="a4"><h3 id="a4">Political Assist AI</h3>
+          <span class="state soon"><i class="dot soon"></i>Coming soon</span>
+          <p>Daily news posters, greetings and campaign updates for political workers, with your own photo and name.</p></article>
+      </div>
+      <div class="dev" aria-labelledby="d-t">
+        <h3 id="d-t">In development</h3>
+        <ul>
+          <li><b>TaxEdge Tools</b><span>PDF and document tools for tax, accounts and legal offices, on the web, phone and PC.</span></li>
+          <li><b>RTI Kendra</b><span>File RTI applications, keep replies, and follow up appeals on time.</span></li>
+          <li><b>NoticeWatch</b><span>Daily reminders for income tax and GST notices, for tax professionals.</span></li>
+          <li><b>Vilayattu</b><span>Live scoring for cricket and other sports, with player cards and tournaments.</span></li>
+          <li><b>TaxEdge Remote Access</b><span>Remote help for client computers, only with the client's permission.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="contact" aria-labelledby="c-t">
+    <div class="wrap">
+      <h2 class="sec" id="c-t">Contact</h2>
+      <p class="intro">Write to us by email.</p>
       <div class="contact">
-        <div>
-          <h3>Ganakah app support</h3>
-          <p><a href="mailto:support_ganakah@saraswathytaxedge.com">support_ganakah@saraswathytaxedge.com</a></p>
-        </div>
-        <div>
-          <h3>Tax advisory and general</h3>
-          <p><a href="mailto:support@saraswathytaxedge.com">support@saraswathytaxedge.com</a></p>
-        </div>
+        <div><h3>Tax and legal services</h3><p><a href="mailto:support@saraswathytaxedge.com">support@saraswathytaxedge.com</a></p></div>
+        <div><h3>Ganakah app support</h3><p><a href="mailto:support_ganakah@saraswathytaxedge.com">support_ganakah@saraswathytaxedge.com</a></p></div>
       </div>
     </div>
   </section>
@@ -265,48 +207,8 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Saraswathy Taxedge Advisory LLP, Tamil Nadu, India</span>
-    <a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/privacy.html">Ganakah privacy policy</a>
+    <span><a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/privacy.html">Ganakah privacy policy</a> &nbsp; <a href="https://ganakah-apps.saraswathytaxedge.com/ganakah/terms.html">Ganakah terms</a></span>
   </div>
 </footer>
-
-<script>
-(function () {
-  var rate = 18, place = 'intra';
-  var amt = document.getElementById('amt');
-  var out = document.getElementById('lines');
-  var fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function row(label, value, cls) {
-    return '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + label + '</dt><dd>' + fmt.format(value) + '</dd></div>';
-  }
-  function draw() {
-    var a = parseFloat(String(amt.value).replace(/[^0-9.]/g, '')) || 0;
-    var tax = Math.round(a * rate) / 100;
-    var html = row('Amount', a);
-    if (place === 'intra') {
-      var half = Math.round(tax * 50) / 100;
-      html += row('CGST ' + rate / 2 + '%', half) + row('SGST ' + rate / 2 + '%', tax - half);
-    } else {
-      html += row('IGST ' + rate + '%', tax);
-    }
-    html += row('Total', a + tax, 'total');
-    out.innerHTML = html;
-  }
-  function group(id, key, set) {
-    var btns = document.querySelectorAll('#' + id + ' button');
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        set(b.dataset[key]);
-        draw();
-      });
-    });
-  }
-  group('rates', 'rate', function (v) { rate = Number(v); });
-  group('place', 'place', function (v) { place = v; });
-  amt.addEventListener('input', draw);
-  draw();
-})();
-</script>
 </body>
 </html>
