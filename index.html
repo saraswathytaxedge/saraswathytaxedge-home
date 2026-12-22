@@ -66,6 +66,54 @@
   .stamp { position:absolute; right:18px; bottom:20px; transform:rotate(-12deg); border:3px solid var(--green); color:var(--green);
            font:800 .95rem/1 var(--display); letter-spacing:.06em; padding:7px 10px; border-radius:8px; opacity:.9; }
 
+  html, body { overflow-x:clip; }
+  /* ---------- split hero: services | software rail ---------- */
+  .hero .wrap { grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:44px; align-items:stretch; }
+  .svc-panel { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:10px; align-items:center; }
+  .svc-panel > * { min-width:0; }
+  .hero h1 { font-size:clamp(2.4rem,4.4vw,3.6rem); }
+  .hero .lede { font-size:1.08rem; }
+  .svc-panel .stage { height:440px; }
+  .svc-panel .stack { transform:scale(.8) rotateX(calc(14deg + var(--rx,0deg))) rotateY(calc(-24deg + var(--ry,0deg))); }
+  .rail-panel { position:relative; padding-left:34px; border-left:1px solid rgba(255,255,255,.16); display:flex; flex-direction:column; min-width:0; }
+  .rail-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .rail-head h2 { font:800 1.35rem/1.1 var(--display); font-stretch:85%; margin:0; color:#fff; }
+  .rail-head a { color:var(--mist); font-weight:600; font-size:.92rem; }
+  .rail-head a:hover { color:#fff; }
+  .rail { position:relative; height:470px; overflow:hidden; perspective:900px;
+          -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent); mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent); }
+  .track { transform:rotateY(-10deg) rotateX(4deg); transform-style:preserve-3d; animation:railUp 34s linear infinite; }
+  .rail:hover .track, .rail:focus-within .track { animation-play-state:paused; }
+  @keyframes railUp { from { transform:rotateY(-10deg) rotateX(4deg) translateY(0) } to { transform:rotateY(-10deg) rotateX(4deg) translateY(-50%) } }
+  .set { display:flex; flex-direction:column; gap:12px; padding-bottom:12px; }
+  .rc { display:block; text-decoration:none; color:#fff; padding:14px 16px 15px; border-radius:16px; background:rgba(255,255,255,.07);
+        border:1px solid rgba(255,255,255,.14); transition:background .25s, transform .25s; }
+  a.rc:hover, a.rc:focus-visible { background:rgba(255,255,255,.16); transform:translateX(-6px); }
+  .rc b { display:block; font:800 1.15rem/1.15 var(--display); font-stretch:88%; margin:6px 0 2px; }
+  .rc small { color:#C3CCE3; font-size:.88rem; line-height:1.35; display:block; }
+  .rc .st { display:inline-flex; align-items:center; gap:7px; font-size:.76rem; font-weight:700; padding:3px 10px 3px 8px; border-radius:999px; }
+  .rc .st i { width:7px; height:7px; border-radius:50%; background:currentColor; }
+  .s-live .st { background:rgba(33,163,102,.2); color:#6FE0A8; } .s-live .st i { animation:pulse 2.4s infinite; }
+  .s-test .st { background:rgba(224,165,38,.2); color:#F5C766; }
+  .s-soon .st { background:rgba(150,170,230,.2); color:#B9C8F5; }
+  .s-dev  .st { background:rgba(255,255,255,.1); color:#C3CCE3; }
+  .s-live { border-left:4px solid #21A366; } .s-test { border-left:4px solid #E0A526; } .s-soon { border-left:4px solid #6E7FAE; }
+  @media (max-width:1100px) {
+    .hero .wrap { grid-template-columns:minmax(0,1fr); }
+    .rail-panel { padding-left:0; border-left:0; border-top:1px solid rgba(255,255,255,.16); padding-top:26px; }
+    .rail { height:auto; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+    .track { display:flex; width:max-content; transform:none; animation:railLeft 40s linear infinite; }
+    @keyframes railLeft { from { transform:translateX(0) } to { transform:translateX(-50%) } }
+    .set { flex-direction:row; padding:0 12px 0 0; }
+    .rc { width:250px; flex:none; }
+    a.rc:hover, a.rc:focus-visible { transform:translateY(-4px); }
+  }
+  @media (max-width:760px) { .svc-panel { grid-template-columns:minmax(0,1fr); } .svc-panel .stage { height:380px; } }
+  @media (prefers-reduced-motion:reduce) {
+    .track { animation:none; transform:none; } .set[aria-hidden] { display:none; }
+    .rail { height:auto; overflow:auto; -webkit-mask-image:none; mask-image:none; }
+  }
+
   /* ---------- sections ---------- */
   section.block { padding:92px 0; }
   section.white { background:var(--card); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
@@ -183,7 +231,7 @@
   .path li:not(:last-child)::after { content:""; position:absolute; right:-10px; bottom:22px; width:8px; height:8px; border-top:2px solid var(--red); border-right:2px solid var(--red); transform:rotate(45deg); }
   .js .path li { transform:rotateX(75deg); opacity:0; transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; transition-delay:calc(var(--h)*90ms); }
   .js .path.up li { transform:rotateX(0); opacity:1; }
-  section.legal { background:var(--paper); }
+  section.legal { background:var(--paper); } section.legal .path-wrap:not(.dark) { background:var(--card); }
 
   /* software pipeline */
   .pipe { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; align-items:start; }
@@ -267,7 +315,8 @@
 <main>
   <section class="hero" aria-labelledby="t">
     <div class="wrap">
-      <div>
+      <div class="svc-panel">
+      <div class="hero-text">
         <h1 id="t">Your notices, returns and appeals, handled with care.</h1>
         <p class="lede">Saraswathy Taxedge Advisory LLP takes care of income tax, GST, accounts and legal compliance for individuals, businesses and co-operative societies in Tamil Nadu, and builds apps that make everyday tax and money work easier.</p>
         <div class="cta">
@@ -291,6 +340,36 @@
           </div>
         </div>
       </div>
+      </div>
+      <aside class="rail-panel" aria-labelledby="rail-t">
+        <div class="rail-head"><h2 id="rail-t">Software we develop</h2><a href="#software">All apps</a></div>
+        <div class="rail">
+          <div class="track">
+            <div class="set">
+            <a class="rc s-live" href="https://mitrasyabhasha.in"><span class="st"><i></i>Live</span><b>MitrasyaBhasha</b><small>Learn languages through your mother tongue</small></a>
+            <a class="rc s-test" href="https://ganakah.saraswathytaxedge.com"><span class="st"><i></i>Testing on Google Play</span><b>Ganakah</b><small>GST, income tax and loan calculators, daily tools</small></a>
+            <a class="rc s-soon" href="https://taxedgeadvisory.in"><span class="st"><i></i>Coming soon</span><b>Taxedge Advisory AI</b><small>AI help for income tax and GST questions</small></a>
+            <a class="rc s-soon" href="https://politicalassist.saraswathytaxedge.com"><span class="st"><i></i>Coming soon</span><b>Political Assist AI</b><small>Daily news posters with your photo and name</small></a>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>TaxEdge Tools</b><small>PDF and document tools for offices</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>RTI Kendra</b><small>File RTIs and follow up appeals on time</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>NoticeWatch</b><small>Daily reminders for tax and GST notices</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>Vilayattu</b><small>Live scoring for cricket and other sports</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>TaxEdge Remote Access</b><small>Remote help, only with your permission</small></div>
+            </div>
+            <div class="set" aria-hidden="true">
+            <a class="rc s-live" href="https://mitrasyabhasha.in" tabindex="-1"><span class="st"><i></i>Live</span><b>MitrasyaBhasha</b><small>Learn languages through your mother tongue</small></a>
+            <a class="rc s-test" href="https://ganakah.saraswathytaxedge.com" tabindex="-1"><span class="st"><i></i>Testing on Google Play</span><b>Ganakah</b><small>GST, income tax and loan calculators, daily tools</small></a>
+            <a class="rc s-soon" href="https://taxedgeadvisory.in" tabindex="-1"><span class="st"><i></i>Coming soon</span><b>Taxedge Advisory AI</b><small>AI help for income tax and GST questions</small></a>
+            <a class="rc s-soon" href="https://politicalassist.saraswathytaxedge.com" tabindex="-1"><span class="st"><i></i>Coming soon</span><b>Political Assist AI</b><small>Daily news posters with your photo and name</small></a>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>TaxEdge Tools</b><small>PDF and document tools for offices</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>RTI Kendra</b><small>File RTIs and follow up appeals on time</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>NoticeWatch</b><small>Daily reminders for tax and GST notices</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>Vilayattu</b><small>Live scoring for cricket and other sports</small></div>
+            <div class="rc s-dev"><span class="st"><i></i>In development</span><b>TaxEdge Remote Access</b><small>Remote help, only with your permission</small></div>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -309,20 +388,42 @@
   <section class="block white" id="services" aria-labelledby="s-t">
     <div class="wrap">
       <h2 class="sec" id="s-t">Tax services</h2>
-      <p class="intro">Tap or point at a card to turn it over and see what we handle and what to bring.</p>
-      <div class="flips">
+      <p class="intro">Returns, notices, GST and books. Tap or point at a card to turn it over and see what we handle and what to bring.</p>
+      <div class="flips four">
         <button class="flip" type="button" aria-label="Income tax returns: show details"><span class="face front" style="--c:#15264F"><span class="ic">ITR</span><b>Income tax returns</b><em>Individuals, firms, LLPs, companies</em></span>
           <span class="face back"><b>What we handle</b><ul><li>Returns and computation of income</li><li>Advance tax and refunds</li><li>Capital gains and property sales</li></ul><b>Bring</b><ul><li>Form 16, 26AS / AIS, bank statements</li></ul></span></button>
         <button class="flip" type="button" aria-label="Notices and assessments: show details"><span class="face front" style="--c:#C62A2F"><span class="ic">!</span><b>Notices and assessments</b><em>Scrutiny, reassessment, demand</em></span>
           <span class="face back"><b>What we handle</b><ul><li>Point-by-point replies with documents</li><li>Hearings and submissions</li><li>Rectification of mistakes</li></ul><b>Bring</b><ul><li>The notice, returns of the years, earlier replies</li></ul></span></button>
-        <button class="flip" type="button" aria-label="Appeals: show details"><span class="face front" style="--c:#1C3070"><span class="ic">⚖</span><b>Appeals</b><em>CIT(A) and the Tribunal</em></span>
-          <span class="face back"><b>What we handle</b><ul><li>Grounds of appeal and statement of facts</li><li>Paper books with case laws</li><li>Appearance and written submissions</li></ul><b>Bring</b><ul><li>The order, notice of demand, assessment records</li></ul></span></button>
         <button class="flip" type="button" aria-label="GST: show details"><span class="face front" style="--c:#1F7A4B"><span class="ic">GST</span><b>GST</b><em>Registration, returns, notices</em></span>
           <span class="face back"><b>What we handle</b><ul><li>Registration and amendments</li><li>Monthly, quarterly and annual returns</li><li>ITC reconciliation, notice replies</li></ul><b>Bring</b><ul><li>Invoices of the period, the notice if any</li></ul></span></button>
         <button class="flip" type="button" aria-label="Accounts and tax audit: show details"><span class="face front" style="--c:#59627A"><span class="ic">3CD</span><b>Accounts and tax audit</b><em>Books kept month by month</em></span>
           <span class="face back"><b>What we handle</b><ul><li>Bookkeeping and bank reconciliation</li><li>Final accounts</li><li>Tax audit and Form 3CD</li></ul><b>Bring</b><ul><li>Bank statements, bills, last year's accounts</li></ul></span></button>
-        <button class="flip" type="button" aria-label="Co-operative societies: show details"><span class="face front" style="--c:#9A6200"><span class="ic">CS</span><b>Co-operative societies</b><em>Yearly income tax compliance</em></span>
-          <span class="face back"><b>What we handle</b><ul><li>Returns and computation for societies</li><li>Notices and assessments</li><li>Records for audit</li></ul><b>Bring</b><ul><li>Audited accounts, bye-laws, earlier returns</li></ul></span></button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="block legal" id="legal" aria-labelledby="l-t">
+    <div class="wrap">
+      <h2 class="sec" id="l-t">Legal services</h2>
+      <p class="intro">Appeals, tribunal and court work on tax, and the paperwork around your business and your rights.</p>
+      <div class="flips four">
+        <button class="flip" type="button" aria-label="Co-operative societies: show details"><span class="face front" style="--c:#9A6200"><span class="ic">CS</span><b>Co-operative societies</b><em>Income tax compliance and disputes</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Returns and computation for societies</li><li>Notices, assessments and replies</li><li>Appeals for societies</li></ul></span></button>
+        <button class="flip" type="button" aria-label="GST and income tax appeals: show details"><span class="face front" style="--c:#1C3070"><span class="ic">⚖</span><b>GST and income tax appeals</b><em>First appeals, CIT(A) and GST</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Grounds of appeal and statement of facts</li><li>Written submissions with case laws</li><li>Stay of demand applications</li></ul></span></button>
+        <button class="flip" type="button" aria-label="Tribunal (ITAT): show details"><span class="face front" style="--c:#15264F"><span class="ic">ITAT</span><b>Tribunal (ITAT)</b><em>Income Tax Appellate Tribunal</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Form 36 and grounds of appeal</li><li>Paper book with case laws</li><li>Hearings and written submissions</li></ul></span></button>
+        <button class="flip" type="button" aria-label="Court cases: show details"><span class="face front" style="--c:#3A2F6B"><span class="ic">HC</span><b>Court cases</b><em>High Court on tax matters</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Writ petitions and tax appeals</li><li>Case papers and case laws</li><li>Argued by an advocate</li></ul></span></button>
+        <button class="flip" type="button" aria-label="RTI applications: show details"><span class="face front" style="--c:#C62A2F"><span class="ic">RTI</span><b>RTI applications</b><em>Application, first and second appeal</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Short, petition-style applications</li><li>First appeals and second appeals</li><li>Complaints to the Information Commission</li></ul></span></button>
+        <button class="flip" type="button" aria-label="Petitions: show details"><span class="face front" style="--c:#1F7A4B"><span class="ic">✎</span><b>Petitions</b><em>To departments and authorities</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Petitions and representations</li><li>Grievances to departments</li><li>Follow-up letters</li></ul></span></button>
+        <button class="flip" type="button" aria-label="LLP and company: show details"><span class="face front" style="--c:#2F4A8A"><span class="ic">LLP</span><b>LLP and company</b><em>Registration, filings, closure</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>LLP and company registration</li><li>Yearly filings</li><li>Strike-off and closure</li></ul></span></button>
+        <button class="flip" type="button" aria-label="Departmental letters: show details"><span class="face front" style="--c:#59627A"><span class="ic">✉</span><b>Departmental letters</b><em>Clear replies on time</em></span>
+          <span class="face back"><b>What we handle</b><ul><li>Replies to letters and show-cause notices</li><li>Document lists and annexures</li></ul></span></button>
       </div>
 
       <div class="path-wrap">
@@ -337,24 +438,6 @@
           <li style="--h:6"><span>High Court</span><small>On questions of law, through an advocate</small></li>
         </ol>
       </div>
-    </div>
-  </section>
-
-  <section class="block legal" id="legal" aria-labelledby="l-t">
-    <div class="wrap">
-      <h2 class="sec" id="l-t">Legal services</h2>
-      <p class="intro">The paperwork around your business and your rights, drafted short and to the point.</p>
-      <div class="flips four">
-        <button class="flip" type="button" aria-label="RTI: show details"><span class="face front" style="--c:#C62A2F"><span class="ic">RTI</span><b>RTI applications</b><em>Application, first and second appeal</em></span>
-          <span class="face back"><b>What we handle</b><ul><li>Short, petition-style applications</li><li>First appeals and second appeals</li><li>Complaints to the Information Commission</li></ul></span></button>
-        <button class="flip" type="button" aria-label="LLP and company: show details"><span class="face front" style="--c:#15264F"><span class="ic">LLP</span><b>LLP and company</b><em>Registration, filings, closure</em></span>
-          <span class="face back"><b>What we handle</b><ul><li>LLP and company registration</li><li>Yearly filings</li><li>Strike-off and closure</li></ul></span></button>
-        <button class="flip" type="button" aria-label="Petitions: show details"><span class="face front" style="--c:#1F7A4B"><span class="ic">✎</span><b>Petitions</b><em>To departments and authorities</em></span>
-          <span class="face back"><b>What we handle</b><ul><li>Petitions and representations</li><li>Grievances to departments</li><li>Follow-up letters</li></ul></span></button>
-        <button class="flip" type="button" aria-label="Departmental letters: show details"><span class="face front" style="--c:#59627A"><span class="ic">✉</span><b>Departmental letters</b><em>Clear replies on time</em></span>
-          <span class="face back"><b>What we handle</b><ul><li>Replies to letters and show-cause notices</li><li>Document lists and annexures</li></ul></span></button>
-      </div>
-
       <div class="path-wrap dark">
         <h3 class="path-title">The path of an RTI</h3>
         <p class="path-note">We draft each step and track the dates, so no deadline is missed.</p>
